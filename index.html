@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>視覺化資料流程平台｜互動展示</title>
+<meta name="description" content="拖動節點、調整條件、查看每一步的資料與編譯出的 SQL。使用固定的虛構資料。">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><rect width='16' height='16' rx='4' fill='%232f5fc4'/><path d='M4 5h3l3 6h2M4 11h3' stroke='white' stroke-width='1.6' fill='none'/></svg>">
+<link rel="stylesheet" href="demo.css">
+</head>
+<body>
+<header>
+  <div>
+    <h1>視覺化資料流程平台</h1>
+    <p>互動展示：使用固定的虛構資料，運算在你的瀏覽器執行，沒有連到後端。</p>
+  </div>
+  <a class="btn" href="https://github.com/Qasa314/dataflow-showcase">架構與設計說明</a>
+</header>
+<main>
+  <section class="panel" aria-labelledby="flow-name">
+    <div class="bar">
+      <h2 id="flow-name">載入中…</h2>
+      <span id="run-state" role="status"></span>
+      <button type="button" class="btn" id="reset">還原</button>
+      <button type="button" class="btn primary" id="run" disabled>執行流程</button>
+    </div>
+    <div id="canvas"><div id="sizer"><div id="stage"><svg id="edges" aria-hidden="true"></svg></div></div></div>
+    <p class="hint">點節點看資料，拖動可以移動位置；用鍵盤選到節點後，也可以按方向鍵移動。</p>
+  </section>
+  <div class="split">
+    <section class="panel" aria-labelledby="preview-title">
+      <div class="bar">
+        <h2 id="preview-title">預覽</h2>
+        <span id="count" class="muted"></span>
+        <button type="button" class="btn" id="view-data" aria-pressed="true">資料</button>
+        <button type="button" class="btn" id="view-sql" aria-pressed="false">SQL</button>
+      </div>
+      <div id="output" tabindex="0" role="region" aria-labelledby="preview-title"></div>
+    </section>
+    <section class="panel" aria-labelledby="config-title">
+      <div class="bar"><h2 id="config-title">節點設定</h2></div>
+      <div id="config"></div>
+    </section>
+  </div>
+</main>
+<div id="live" class="sr-only" aria-live="polite"></div>
+<noscript>這個展示需要啟用 JavaScript。</noscript>
+<script type="module" src="demo.js"></script>
+</body>
+</html>
