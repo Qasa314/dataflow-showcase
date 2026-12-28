@@ -1,0 +1,22 @@
+{
+  "schemaVersion": 1,
+  "id": "flow_demo_sales",
+  "name": "各區銷售彙總",
+  "nodes": [
+    { "id": "orders", "type": "input.csv", "label": "訂單明細", "config": { "file": "orders.csv" }, "position": { "x": 40, "y": 40 } },
+    { "id": "products", "type": "input.csv", "label": "商品主檔", "config": { "file": "products.csv" }, "position": { "x": 340, "y": 240 } },
+    { "id": "done", "type": "transform.filter", "label": "只留已完成訂單", "config": { "logic": "AND", "conditions": [{ "column": "status", "op": "=", "value": "completed" }] }, "position": { "x": 340, "y": 40 } },
+    { "id": "join", "type": "transform.join", "label": "帶入商品類別", "config": { "joinType": "left", "on": [{ "left": "product_id", "right": "product_id" }] }, "position": { "x": 640, "y": 130 } },
+    { "id": "amount", "type": "transform.derive", "label": "計算銷售金額", "config": { "columns": [{ "name": "amount", "expression": "quantity * unit_price" }] }, "position": { "x": 940, "y": 130 } },
+    { "id": "agg", "type": "transform.aggregate", "label": "依地區與類別彙總", "config": { "groupBy": [{ "column": "region" }, { "column": "category" }], "measures": [{ "func": "count", "alias": "orders" }, { "func": "sum", "column": "amount", "alias": "revenue" }] }, "position": { "x": 1240, "y": 130 } },
+    { "id": "out", "type": "output.csv", "label": "匯出報表", "config": { "file": "sales_summary.csv" }, "position": { "x": 1540, "y": 130 } }
+  ],
+  "edges": [
+    { "id": "e1", "source": "orders", "sourcePort": "out", "target": "done", "targetPort": "in" },
+    { "id": "e2", "source": "done", "sourcePort": "out", "target": "join", "targetPort": "left" },
+    { "id": "e3", "source": "products", "sourcePort": "out", "target": "join", "targetPort": "right" },
+    { "id": "e4", "source": "join", "sourcePort": "out", "target": "amount", "targetPort": "in" },
+    { "id": "e5", "source": "amount", "sourcePort": "out", "target": "agg", "targetPort": "in" },
+    { "id": "e6", "source": "agg", "sourcePort": "out", "target": "out", "targetPort": "in" }
+  ]
+}
